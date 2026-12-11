@@ -1,0 +1,306 @@
+{
+ "voices": {
+  "CH-N": [
+   "Park Hyun-mi",
+   "JxIGrv4AVuvbo1Dxzryu"
+  ],
+  "CH-01": [
+   "Bomisori",
+   "7oLyBHyhxAjrctX6ZQlw"
+  ],
+  "CH-02": [
+   "Chris",
+   "PDoCXqBQFGsvfO0hNkEs"
+  ],
+  "CH-03": [
+   "Namchun",
+   "5ON5Fnz24cnOozEQfGAm"
+  ],
+  "CH-04": [
+   "Haemi",
+   "ZjAPD4f11zlnEnZpKDgo"
+  ],
+  "CH-05": [
+   "Gauli",
+   "vrSe2nOGbmqowp1UW1iS"
+  ],
+  "CH-06": [
+   "Krys",
+   "1W00IGEmNmwmsDeYy7ag"
+  ]
+ },
+ "settings": {
+  "stability": 0.45,
+  "similarity_boost": 0.75,
+  "style": 0.2
+ },
+ "model": "eleven_multilingual_v2",
+ "segments": [
+  {
+   "seg_id": "N-0-1",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/N-0-1.mp3",
+   "duration": 15.28
+  },
+  {
+   "seg_id": "S1-1",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S1-1.mp3",
+   "duration": 7.94
+  },
+  {
+   "seg_id": "S1-2",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S1-2.mp3",
+   "duration": 5.15
+  },
+  {
+   "seg_id": "S1-3",
+   "speaker": "CH-02",
+   "voice": "Chris",
+   "audio_path": "SVW-002/S1-3.mp3",
+   "duration": 4.41
+  },
+  {
+   "seg_id": "S1-4",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S1-4.mp3",
+   "duration": 5.09
+  },
+  {
+   "seg_id": "S1-6",
+   "speaker": "CH-03",
+   "voice": "Namchun",
+   "audio_path": "SVW-002/S1-6.mp3",
+   "duration": 10.95
+  },
+  {
+   "seg_id": "S1-7",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S1-7.mp3",
+   "duration": 2.4
+  },
+  {
+   "seg_id": "S1-8",
+   "speaker": "CH-03",
+   "voice": "Namchun",
+   "audio_path": "SVW-002/S1-8.mp3",
+   "duration": 2.64
+  },
+  {
+   "seg_id": "S2-1",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S2-1.mp3",
+   "duration": 3.6
+  },
+  {
+   "seg_id": "S2-2",
+   "speaker": "CH-02",
+   "voice": "Chris",
+   "audio_path": "SVW-002/S2-2.mp3",
+   "duration": 3.19
+  },
+  {
+   "seg_id": "S2-3",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S2-3.mp3",
+   "duration": 6.92
+  },
+  {
+   "seg_id": "S2-4",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S2-4.mp3",
+   "duration": 8.78
+  },
+  {
+   "seg_id": "S2-5",
+   "speaker": "CH-04",
+   "voice": "Haemi",
+   "audio_path": "SVW-002/S2-5.mp3",
+   "duration": 7.29
+  },
+  {
+   "seg_id": "S2-6",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S2-6.mp3",
+   "duration": 3.66
+  },
+  {
+   "seg_id": "S3-0",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S3-0.mp3",
+   "duration": 7.13
+  },
+  {
+   "seg_id": "S3-0b",
+   "speaker": "CH-02",
+   "voice": "Chris",
+   "audio_path": "SVW-002/S3-0b.mp3",
+   "duration": 3.53
+  },
+  {
+   "seg_id": "S3-1",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S3-1.mp3",
+   "duration": 3.76
+  },
+  {
+   "seg_id": "S3-2",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S3-2.mp3",
+   "duration": 4.6
+  },
+  {
+   "seg_id": "S3-3",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S3-3.mp3",
+   "duration": 9.87
+  },
+  {
+   "seg_id": "S4-1",
+   "speaker": "CH-05",
+   "voice": "Gauli",
+   "audio_path": "SVW-002/S4-1.mp3",
+   "duration": 3.37
+  },
+  {
+   "seg_id": "S4-2",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S4-2.mp3",
+   "duration": 4.0
+  },
+  {
+   "seg_id": "S4-3",
+   "speaker": "CH-05",
+   "voice": "Gauli",
+   "audio_path": "SVW-002/S4-3.mp3",
+   "duration": 5.51
+  },
+  {
+   "seg_id": "S4-4",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S4-4.mp3",
+   "duration": 15.65
+  },
+  {
+   "seg_id": "S4-5",
+   "speaker": "CH-05",
+   "voice": "Gauli",
+   "audio_path": "SVW-002/S4-5.mp3",
+   "duration": 9.01
+  },
+  {
+   "seg_id": "S4-6",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S4-6.mp3",
+   "duration": 5.02
+  },
+  {
+   "seg_id": "S5-1",
+   "speaker": "CH-04",
+   "voice": "Haemi",
+   "audio_path": "SVW-002/S5-1.mp3",
+   "duration": 5.56
+  },
+  {
+   "seg_id": "S5-2",
+   "speaker": "CH-03",
+   "voice": "Namchun",
+   "audio_path": "SVW-002/S5-2.mp3",
+   "duration": 3.94
+  },
+  {
+   "seg_id": "S5-2b",
+   "speaker": "CH-04",
+   "voice": "Haemi",
+   "audio_path": "SVW-002/S5-2b.mp3",
+   "duration": 6.4
+  },
+  {
+   "seg_id": "S5-2c",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S5-2c.mp3",
+   "duration": 8.78
+  },
+  {
+   "seg_id": "S5-3",
+   "speaker": "CH-04",
+   "voice": "Haemi",
+   "audio_path": "SVW-002/S5-3.mp3",
+   "duration": 1.75
+  },
+  {
+   "seg_id": "S5-4",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S5-4.mp3",
+   "duration": 4.26
+  },
+  {
+   "seg_id": "S6-1",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S6-1.mp3",
+   "duration": 5.8
+  },
+  {
+   "seg_id": "S6-2",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S6-2.mp3",
+   "duration": 8.54
+  },
+  {
+   "seg_id": "S6-3",
+   "speaker": "CH-06",
+   "voice": "Krys",
+   "audio_path": "SVW-002/S6-3.mp3",
+   "duration": 4.02
+  },
+  {
+   "seg_id": "S6-4",
+   "speaker": "CH-01",
+   "voice": "Bomisori",
+   "audio_path": "SVW-002/S6-4.mp3",
+   "duration": 6.3
+  },
+  {
+   "seg_id": "S6-5",
+   "speaker": "CH-06",
+   "voice": "Krys",
+   "audio_path": "SVW-002/S6-5.mp3",
+   "duration": 1.62
+  },
+  {
+   "seg_id": "S6-6",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S6-6.mp3",
+   "duration": 8.59
+  },
+  {
+   "seg_id": "S6-7",
+   "speaker": "CH-N",
+   "voice": "Park Hyun-mi",
+   "audio_path": "SVW-002/S6-7.mp3",
+   "duration": 5.75
+  }
+ ]
+}

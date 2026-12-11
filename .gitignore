@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+etl/out/
+*.log
+.DS_Store
+__pycache__/
+# 원본·후보 자료(공개 저장소에 올리지 않음)
+images/originals/
+images/preview/
+web/public/scenes/_candidates/
+audio/samples/
