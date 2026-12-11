@@ -12,3 +12,5 @@ images/originals/
 images/preview/
 web/public/scenes/_candidates/
 audio/samples/
+node_modules
+*.tsbuildinfo

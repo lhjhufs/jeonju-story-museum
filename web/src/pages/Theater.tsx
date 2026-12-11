@@ -1,7 +1,8 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { supabase } from '../lib/supabase'
-import MapViewer, { Place } from '../components/MapViewer'
+import type { Place } from '../components/MapViewer'
+import StoryMap, { Cue, Cues } from '../components/StoryMap'
 import { Label, Loading, ErrorNote } from '../components/Bits'
 import { LABELS } from '../lib/labels'
 type Any = Record<string, any>
@@ -14,7 +15,7 @@ export default function Theater() {
   const [idx, setIdx] = useState(0); const [playing, setPlaying] = useState(false); const [elapsed, setElapsed] = useState(0)
   const [showLabels, setShowLabels] = useState(false); const [panel, setPanel] = useState<null | 'history' | 'segment'>(null)
   const [notice, setNotice] = useState(true)
-  const [view, setView] = useState<'art' | 'map'>('art')
+  const [intro, setIntro] = useState<string | null>(null)
   const audio = useRef<HTMLAudioElement>(null)
 
   useEffect(() => {
@@ -45,6 +46,17 @@ export default function Theater() {
 
   const seg = flat[idx]; const scene = d && seg ? (d.scenes as Any[]).find(s => s.scene_id === seg.scene_id) : null
   const chars: Record<string, Any> = useMemo(() => Object.fromEntries(((d?.chars ?? []) as Any[]).map(c => [c.char_id, c])), [d])
+  const cues = (d?.work?.map_cues ?? null) as Cues | null
+  const cue = useMemo(() => { // 연출표: 지정이 없는 문장은 앞 문장의 연출을 이어 간다
+    if (!cues) return null as Cue | null; let c: Cue | null = null
+    for (let i = 0; i <= idx && i < flat.length; i++) { const k = cues.cues[flat[i].seg_id]; if (k) c = k }
+    return c
+  }, [cues, flat, idx])
+  const images = useMemo(() => Object.fromEntries(((d?.scenes ?? []) as Any[]).filter(s => s.image_path).map(s => [s.scene_id, { src: '/' + s.image_path, title: s.title, credit: s.image_credit }])), [d])
+  useEffect(() => { // 장면이 바뀌면 삽화를 잠깐 크게 보여 준 뒤 지도로 돌아간다
+    if (!scene?.image_path || notice) return
+    setIntro(scene.scene_id); const t = setTimeout(() => setIntro(null), 2600); return () => clearTimeout(t)
+  }, [scene?.scene_id, notice]) // eslint-disable-line
   const dur = seg ? (seg.end_sec && seg.start_sec != null ? seg.end_sec - seg.start_sec : estimate(seg.text)) : 3
   const go = useCallback((k: number) => { setIdx(Math.max(0, Math.min(flat.length - 1, k))); setElapsed(0) }, [flat.length])
 
@@ -90,25 +102,21 @@ export default function Theater() {
         <label className="faint" style={{ display: 'flex', gap: 6, alignItems: 'center', cursor: 'pointer' }}>
           <input type="checkbox" checked={showLabels} onChange={e => setShowLabels(e.target.checked)} /> 문장 라벨 보기
         </label>
-        <div className="seg-toggle" role="group" aria-label="배경 보기">
-          <button aria-pressed={view === 'art'} onClick={() => setView('art')}>삽화</button>
-          <button aria-pressed={view === 'map'} onClick={() => setView('map')}>고지도</button>
-        </div>
         <button className="btn" onClick={() => setPanel(panel === 'history' ? null : 'history')}>이야기 뒤의 역사</button>
         <Link className="btn ghost" to={`/vault/${d.work.source_id}`}>원천스토리</Link>
       </div>
       <div className="th-body">
-        <MapViewer dzi="/tiles/j172.dzi" places={d.places as Place[]} focusPlaceId={scene?.camera?.place_id ?? null}
-          highlightIds={scene?.highlight_place_ids ?? []} mode={scene?.camera?.mode ?? 'overview'} />
-        {(view === 'map' || !scene?.image_path) && <div className="map-credit">
+        <StoryMap dzi="/tiles/j172.dzi" places={d.places as Place[]} cues={cues} cue={cue} images={images} />
+        <div className="map-credit">
           {d.map.attribution}<br />{mc.anachronism_notice_ko}{scene?.camera?.overlay_text_ko && <><br /><b>{scene.camera.overlay_text_ko}</b></>}
-        </div>}
-
-        <div className="art-backdrop" style={{ opacity: view === 'art' && scene?.image_path ? 1 : 0 }} />
-        {(d.scenes as Any[]).filter(s => s.image_path).map(s => (
-          <img key={s.scene_id} className="scene-art" src={'/' + s.image_path} alt={`${s.title} 장면 삽화(창작)`} aria-hidden={s.scene_id !== scene?.scene_id}
-            style={{ opacity: view === 'art' && s.scene_id === scene?.scene_id ? 1 : 0 }} loading={s.scene_id === scene?.scene_id ? 'eager' : 'lazy'} />))}
-        {view === 'art' && scene?.image_path && <div className="art-credit">{scene.image_credit}<br /><span className="faint">사료 이미지가 아닙니다</span></div>}
+          <div className="legend"><span><i className="lg real" />지도 표기 장소</span><span><i className="lg fictional" />이야기 속 가상 위치</span><span><i className="lg estimated" />추정</span></div>
+        </div>
+        {intro && images[intro] && (
+          <button className="scene-intro" onClick={() => setIntro(null)} aria-label="삽화 닫기">
+            <img src={images[intro].src} alt={`${images[intro].title} 장면 삽화(창작)`} />
+            <span className="ttl"><b>{scene?.title}</b>{scene?.time_label}</span>
+            <span className="cr">{images[intro].credit} · 사료 이미지가 아닙니다</span>
+          </button>)}
 
         <div className="stage">
           <div className="scene-card" aria-live="polite">
@@ -144,6 +152,10 @@ export default function Theater() {
               {seg.segment_evidence.map((e: Any, i: number) => <p key={i}><span className="hanja">「{e.quote_text}」</span><br /><Link to={`/archive/${e.article_id}`}>{e.articles?.title_ko}</Link> <span className="faint">{e.articles?.date_original}</span> {e.quote_verified && <span className="chip">원문 일치</span>}</p>)}</div>}
             {seg.consistent_with && <div className="card"><h3>기록과 맞춘 소문·전갈</h3><p className="muted">대사 자체는 창작이지만, 아래 기록과 어긋나지 않게 썼습니다.</p>
               {(seg.consistent_with as string[]).map(a => <div key={a}><Link to={`/archive/${a}`}>{a}</Link></div>)}</div>}
+            {(() => { const pt = cue?.pin ? cues?.points[cue.pin] : undefined; const rt = cue?.route ? cues?.route : undefined
+              return (pt || rt) && <div className="card"><h3>지도 표시</h3>
+                {pt && <p><b>{pt.label}</b> <span className="chip">{({ real: '지도 표기 장소', fictional: '가상 위치', uncertain: '관계 미확인', estimated: '추정' } as Any)[pt.kind]}</span><br /><span className="muted">{pt.note}</span></p>}
+                {rt && <p><b>{rt.label}</b><br /><span className="muted">{rt.note}</span></p>}</div> })()}
             {relatedCards.map(c => <div key={c.card_id} className="card"><h3><Label code={c.label} /> {c.title}</h3><p>{c.text}</p></div>)}
             {['FC', 'FD', 'FS'].includes(seg.label) && <p className="faint">창작의 범위는 <Link to={`/vault/${d.work.source_id}`}>원천스토리의 창작 가능 영역</Link>을 따릅니다.</p>}
             <p className="faint">AI 교차검토만 거친 정보이며, 연구자 검증 전입니다.</p>
