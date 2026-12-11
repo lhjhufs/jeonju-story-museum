@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import OpenSeadragon from 'openseadragon'
+import { IPlus, IMinus, IFocus } from './Icons'
 
 export type Place = { place_id: string; name_ko: string | null; name_hanja: string | null; image_x: number | null; image_y: number | null }
 export type Pt = { x: number; y: number; label: string; kind: string; note?: string }
@@ -135,10 +136,10 @@ export default function StoryMap({ places, cues, cue, markers = [], onMarker, in
         <svg ref={svg} className="story-route"><polyline /><polyline /><path className="conn" /><circle className="conn-end" r="4" /></svg>
         <div ref={pinEl} className="story-pin" />
       </div>
-      <div className="map-ctrl" style={{ top: insets.top + 4, right: insets.right + 12 }}>
-        <button onClick={() => zoomBy(1.4)} aria-label="확대">＋</button>
-        <button onClick={() => zoomBy(1 / 1.4)} aria-label="축소">－</button>
-        <button onClick={home} aria-label="현재 장소로 돌아가기" title="현재 장소로 돌아가기">⌂</button>
+      <div className="map-ctrl">
+        <button onClick={() => zoomBy(1.4)} aria-label="확대" title="확대"><IPlus /></button>
+        <button onClick={() => zoomBy(1 / 1.4)} aria-label="축소" title="축소"><IMinus /></button>
+        <button onClick={home} aria-label="현재 장소로 돌아가기" title="현재 장소로 돌아가기"><IFocus /></button>
       </div>
     </div>
   )

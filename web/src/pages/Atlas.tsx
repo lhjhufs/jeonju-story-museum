@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase'
 import StoryMap, { Cue, Cues, Insets, Marker, Place } from '../components/StoryMap'
 import { Label, Status, ErrorNote } from '../components/Bits'
 import { LABELS, citeArticle } from '../lib/labels'
+import { IPrev, INext, IPlay, IPause, ISound, IMute, IClose, IShare, IChevL, IChevR } from '../components/Icons'
 type Any = Record<string, any>
 
 const AUDIO_BASE = (import.meta.env.VITE_AUDIO_BASE as string | undefined) ?? '/audio/'
@@ -72,16 +73,17 @@ function Browse({ base, sources, placeById, playable, tab, setTab, sp, setSp, mo
   const cues: Cues | null = useMemo(() => plc ? { points: { sel: { x: +plc.image_x, y: +plc.image_y, label: src ? src.atlas.place.label : plc.name_ko, kind: src?.atlas.place.kind ?? 'recorded', note: src?.atlas.place.note } }, cues: {} } : null, [plc, src])
   const cue: Cue = useMemo(() => plc ? { cam: { x: +plc.image_x, y: +plc.image_y, z: 3.6 }, pin: 'sel' } : OVERVIEW, [plc])
   const cardOpen = true
-  const insets: Insets = mobile ? { left: 0, right: 0, top: 56, bottom: Math.round(window.innerHeight * 0.48) } : { left: panelOpen ? 372 : 16, right: cardOpen ? 444 : 16, top: 16, bottom: 16 }
+  const insets: Insets = mobile ? { left: 0, right: 0, top: 56, bottom: Math.round(window.innerHeight * 0.48) } : { left: panelOpen ? 372 : 16, right: cardOpen ? 500 : 72, top: 16, bottom: 16 }
   const eras = useMemo(() => { const m: Record<string, Any[]> = {}; for (const s of sources) (m[s.atlas.era_label] ??= []).push(s); return Object.entries(m) }, [sources])
 
   return (
     <div className="atlas">
       {base && <StoryMap places={base.places as Place[]} cues={cues} cue={cue} markers={markers} onMarker={(pid) => { const l = groups[pid]; select(l.length === 1 ? { s: l[0].source_id } : { p: pid }) }} insets={insets} cardRef={cardRef} />}
-      <Brand />
+      {(!panelOpen || mobile) && <Brand floating />}
       <MapCredit map={base?.map} left={insets.left} />
 
       <aside className={`lpanel ${panelOpen ? '' : 'closed'}`} aria-label="이야기 목록">
+        <Brand />
         <div className="tabs" role="tablist">
           {([['stories', '이야기', '原'], ['places', '장소', '所'], ['about', '소개', '書']] as const).map(([k, l, h]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setPanelOpen(true) }}><span className="hz">{h}</span>{l}</button>))}
@@ -107,7 +109,7 @@ function Browse({ base, sources, placeById, playable, tab, setTab, sp, setSp, mo
         </div>}
         {tab === 'about' && <div className="lp-body"><About /></div>}
         <Legend />
-        <button className="lp-toggle" onClick={() => setPanelOpen(!panelOpen)} aria-label={panelOpen ? '목록 접기' : '목록 펼치기'}>{panelOpen ? '‹' : '›'}</button>
+        <button className="lp-toggle" onClick={() => setPanelOpen(!panelOpen)} aria-label={panelOpen ? '목록 접기' : '목록 펼치기'}>{panelOpen ? <IChevL size={18} /> : <IChevR size={18} />}</button>
       </aside>
 
       <section ref={cardRef} className={`rcard ${src || selP ? '' : 'empty'}`} aria-live="polite">
@@ -119,8 +121,8 @@ function Browse({ base, sources, placeById, playable, tab, setTab, sp, setSp, mo
   )
 }
 
-function Brand() {
-  return <Link to="/" className="brand-chip" aria-label="전주 이야기 박물관 처음으로"><img src="/seal.svg" alt="" /><span><b>전주 이야기 박물관</b><small>Jeonju Story Museum</small></span></Link>
+function Brand({ floating = false }: { floating?: boolean }) {
+  return <Link to="/" className={floating ? 'brand-float' : 'brand-head'} aria-label="전주 이야기 박물관 처음으로"><img src="/seal.svg" alt="" /><span><b>전주 이야기 박물관</b><small>Jeonju Story Museum</small></span></Link>
 }
 function MapCredit({ map, left }: { map: Any | null; left: number }) {
   return <div className="map-credit2" style={{ left: left + 12 }}>{map?.attribution} · 지도는 이야기 속 시대보다 후대에 그려졌을 수 있습니다.</div>
@@ -156,8 +158,8 @@ function Quote({ q }: { q: Any }) {
 function share() { try { navigator.clipboard?.writeText(location.href) } catch { /* 복사할 수 없는 환경 */ } }
 function CardTop({ kicker, onClose }: { kicker: string; onClose: () => void }) {
   return <div className="card-top"><span className="kicker"><i className="kdot" />{kicker}</span><span className="sp" />
-    <button className="ico" onClick={share} aria-label="이 이야기 주소 복사" title="주소 복사">⤴</button>
-    <button className="ico" onClick={onClose} aria-label="닫기">✕</button></div>
+    <button className="ico" onClick={share} aria-label="이 이야기 주소 복사" title="주소 복사"><IShare size={18} /></button>
+    <button className="ico" onClick={onClose} aria-label="닫기" title="닫기"><IClose size={18} /></button></div>
 }
 function StoryCard({ s, play, onPlay, onClose }: Any) {
   const t = splitTitle(s.title); const a = s.atlas
@@ -250,7 +252,7 @@ function Play({ id, base, mobile, panelOpen, setPanelOpen, cardRef, onExit }: An
   }, [idx, go])
 
   if (err) return <div className="wrap section"><ErrorNote error={err} /></div>
-  const insets: Insets = mobile ? { left: 0, right: 0, top: 56, bottom: Math.round(window.innerHeight * 0.52) } : { left: panelOpen ? 372 : 16, right: 444, top: 16, bottom: 100 }
+  const insets: Insets = mobile ? { left: 0, right: 0, top: 56, bottom: Math.round(window.innerHeight * 0.52) } : { left: panelOpen ? 372 : 16, right: 500, top: 16, bottom: 100 }
   const resume = +(store.get(resumeKey) ?? 0)
   const resumeScene = resume > 0 && flat[resume] ? (d?.scenes as Any[] ?? []).find(s => s.scene_id === flat[resume].scene_id) : null
   const atlas = d?.work?.story_sources?.atlas
@@ -262,12 +264,13 @@ function Play({ id, base, mobile, panelOpen, setPanelOpen, cardRef, onExit }: An
   return (
     <div className="atlas play">
       {base && <StoryMap places={base.places as Place[]} cues={cues} cue={cue} insets={insets} cardRef={cardRef} />}
-      <Brand />
+      {(!panelOpen || mobile) && <Brand floating />}
       <MapCredit map={base?.map} left={insets.left} />
       {intro && sceneImg && <button className="scene-intro2" style={{ left: insets.left, right: insets.right }} onClick={() => setIntro(null)} aria-label="삽화 닫기">
         <img src={sceneImg} alt={`${scene?.title} 장면 삽화(창작)`} /><span className="cr">{scene?.image_credit} · 사료 이미지가 아닙니다</span></button>}
 
       <aside className={`lpanel ${panelOpen ? '' : 'closed'}`} aria-label="작품 정보">
+        <Brand />
         {d && <div className="lp-body">
           <div className="lp-head">
             <div className="kicker">역사극장 · {atlas?.era_label}</div>
@@ -292,7 +295,7 @@ function Play({ id, base, mobile, panelOpen, setPanelOpen, cardRef, onExit }: An
           <Link className="linkish" to={`/vault/${d.work.source_id}`}>원천스토리 보기</Link>
         </div>}
         <Legend />
-        <button className="lp-toggle" onClick={() => setPanelOpen(!panelOpen)} aria-label={panelOpen ? '목록 접기' : '목록 펼치기'}>{panelOpen ? '‹' : '›'}</button>
+        <button className="lp-toggle" onClick={() => setPanelOpen(!panelOpen)} aria-label={panelOpen ? '목록 접기' : '목록 펼치기'}>{panelOpen ? <IChevL size={18} /> : <IChevR size={18} />}</button>
       </aside>
 
       <section ref={cardRef} className="rcard play-card" aria-live="polite">
@@ -323,11 +326,11 @@ function Play({ id, base, mobile, panelOpen, setPanelOpen, cardRef, onExit }: An
           <div className="dots">{flat.map((x, i) => <button key={x.seg_id} className={i === idx ? 'on' : i < idx ? 'done' : ''} onClick={() => go(i)} aria-label={`${i + 1}번째 문장`} />)}</div>
         </div>
         <div className="pb-btns">
-          <button onClick={() => go(idx - 1)} aria-label="이전 문장">‹</button>
-          <button className="pp" onClick={() => { setNotice(false); setPlaying(p => !p) }} aria-label={playing ? '일시정지' : '재생'}>{playing ? '❚❚' : '▶'}</button>
-          <button onClick={() => go(idx + 1)} aria-label="다음 문장">›</button>
-          <button onClick={() => setMuted(!muted)} aria-label={muted ? '소리 켜기' : '소리 끄기'}>{muted ? <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg> : <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>}</button>
-          <button onClick={() => d && onExit(d.work.source_id)} aria-label="극장 나가기">✕</button>
+          <button onClick={() => go(idx - 1)} aria-label="이전 문장" title="이전 문장"><IPrev /></button>
+          <button className="pp" onClick={() => { setNotice(false); setPlaying(p => !p) }} aria-label={playing ? '일시정지' : '재생'}>{playing ? <IPause size={22} /> : <IPlay size={24} />}</button>
+          <button onClick={() => go(idx + 1)} aria-label="다음 문장" title="다음 문장"><INext /></button>
+          <button onClick={() => setMuted(!muted)} aria-label={muted ? '소리 켜기' : '소리 끄기'} title={muted ? '소리 켜기' : '소리 끄기'}>{muted ? <IMute /> : <ISound />}</button>
+          <button onClick={() => d && onExit(d.work.source_id)} aria-label="극장 나가기" title="극장 나가기"><IClose /></button>
         </div>
       </div>
 
