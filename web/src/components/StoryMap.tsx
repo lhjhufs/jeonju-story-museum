@@ -67,7 +67,9 @@ export default function StoryMap({ dzi, places, cues, cue, images }: Props) {
   const fly = (immediate = false) => {
     const v = viewer.current; const cam = state.current.cue?.cam; if (!v || !ready.current || !cam) return
     const hb = v.viewport.getHomeBounds(); const c = v.viewport.imageToViewportCoordinates(cam.x, cam.y)
-    const bw = hb.width / cam.z, bh = hb.height / cam.z
+    const it = v.world.getItemAt(0); const cs = it.getContentSize(); const ih = cs.y / cs.x  // 이미지 세로(뷰포트 단위, 가로=1)
+    const ar = hb.height / hb.width  // 화면 세로/가로
+    const bw = Math.min(hb.width / cam.z, 1, ih / ar), bh = bw * ar  // 어떤 확대에서도 지도가 화면을 꽉 채우게(여백 없음)
     v.viewport.fitBounds(new OpenSeadragon.Rect(c.x - bw / 2, c.y - bh * 0.4, bw, bh), immediate)  // 자막 카드에 가리지 않게 위쪽에 둔다
   }
 
