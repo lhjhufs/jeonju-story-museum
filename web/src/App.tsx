@@ -1,18 +1,17 @@
-import { NavLink, Route, Routes, Link, useLocation } from 'react-router-dom'
+import { NavLink, Route, Routes, Link, useLocation, Navigate, useParams } from 'react-router-dom'
 import { useEffect } from 'react'
-import Home from './pages/Home'
+import Atlas from './pages/Atlas'
 import Vault from './pages/Vault'
 import SourceDetail from './pages/SourceDetail'
 import Archive from './pages/Archive'
 import ArticlePage from './pages/ArticlePage'
-import Theater from './pages/Theater'
 import Review from './pages/Review'
 import About from './pages/About'
 
 export default function App() {
   const { pathname } = useLocation()
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
-  const theater = pathname.startsWith('/theater')
+  const theater = pathname === '/' || pathname.startsWith('/play') || pathname.startsWith('/theater')
   return (
     <>
       {!theater && (
@@ -23,8 +22,8 @@ export default function App() {
               <span><b>전주 이야기 박물관</b><small>JEONJU STORY MUSEUM</small></span>
             </Link>
             <nav className="nav" aria-label="주 메뉴">
+              <NavLink to="/" end>이야기 지도</NavLink>
               <NavLink to="/vault">스토리 저장고</NavLink>
-              <NavLink to="/theater/SVW-002">역사극장</NavLink>
               <NavLink to="/archive">사료 기록관</NavLink>
               <NavLink to="/about">소개</NavLink>
             </nav>
@@ -33,12 +32,13 @@ export default function App() {
       )}
       <main>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Atlas />} />
+          <Route path="/play/:id" element={<Atlas />} />
           <Route path="/vault" element={<Vault />} />
           <Route path="/vault/:id" element={<SourceDetail />} />
           <Route path="/archive" element={<Archive />} />
           <Route path="/archive/:id" element={<ArticlePage />} />
-          <Route path="/theater/:id" element={<Theater />} />
+          <Route path="/theater/:id" element={<OldTheater />} />
           <Route path="/review" element={<Review />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<div className="wrap section"><h2>페이지를 찾을 수 없습니다</h2><Link className="btn" to="/">홈으로</Link></div>} />
@@ -55,3 +55,6 @@ export default function App() {
     </>
   )
 }
+
+/** 예전 역사극장 주소(/theater/:id)는 지도 위 극장(/play/:id)으로 보낸다 */
+function OldTheater() { const { id } = useParams(); const { search } = useLocation(); return <Navigate to={`/play/${id}${search}`} replace /> }

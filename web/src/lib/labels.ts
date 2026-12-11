@@ -13,3 +13,11 @@ export const STATUS: Record<string, string> = {
 }
 export const RELEVANCE: Record<string, string> = { R1: '직접 관련', R2: '맥락 관련', R3: '간접 관련', R4: '무관', R5: '판단 보류' }
 export const stripCode = (s: string) => s.replace(/^[A-Z]{2,4}-\d+\s*/, '')
+
+/** 실록 기사 ID → 『실록명』 왕력 연월일 (예: woa_10904014_001 → 『광해군일기』 9년 4월 14일) */
+const BOOKS: Record<string, string> = { wda: '세종실록', wia: '성종실록', wna: '선조실록', wnb: '선조수정실록', woa: '광해군일기(중초본)', wob: '광해군일기(정초본)', wra: '현종실록', wrb: '현종개수실록', wua: '영조실록' }
+export const citeArticle = (id: string) => {
+  const m = id.match(/^(w[a-z]{2})_1(\d\d)(\d\d)(\d)(\d\d)/); if (!m) return id
+  const [, b, y, mo, leap, d] = m
+  return `『${BOOKS[b] ?? b}』 ${+y}년 ${leap === '1' ? '윤' : ''}${+mo}월 ${+d}일`
+}

@@ -1,0 +1,35 @@
+{
+ "_about": "이야기 지도(첫 화면)용 원천스토리 위치·연도·대표 인용. place.kind: recorded(기록에 나오는 장소, 후대 고지도에서 식별) / inferred(추론으로 연결) / unmapped(전주 안 구체 장소 미기록, 지도 비표시). quote는 원문과 일치 검증(2026-12-11).",
+ "eras": [
+  {"id": "early", "label": "조선 전기"},
+  {"id": "imjin", "label": "임진왜란"},
+  {"id": "gwanghae", "label": "광해군 대"},
+  {"id": "late", "label": "조선 후기"}
+ ],
+ "stories": {
+  "SVS-005": {"year": 1489, "reign": "성종 20년", "era": "early",
+    "place": {"place_id": null, "kind": "unmapped", "label": "전주(부윤 관할 고을)", "note": "전주 안의 구체적 장소가 기록되지 않아 지도에 표시하지 않습니다."},
+    "quote": {"article_id": "wia_12010026_001", "text": "其婚姻之夕, 處女乃至作歌以唱之"}},
+  "SVS-007": {"year": 1592, "reign": "선조 25년", "era": "imjin",
+    "place": {"place_id": "JJP-04", "kind": "recorded", "label": "경기전", "note": "출발지로만 표시합니다. 1592년의 건물 배치는 확인되지 않았고, 피란 경로(의주·묘향산·아산 등)는 전주 밖이라 그리지 않습니다."},
+    "quote": {"article_id": "wnb_12507001_003", "text": "參奉奉持避兵, 由海路達義州"}},
+  "SVS-001": {"year": 1592, "reign": "선조 25년", "era": "imjin", "span": "1592~1617",
+    "place": {"place_id": "JJP-04", "kind": "recorded", "label": "경기전", "note": "고지도(제작 시기 미상)에서 식별한 위치입니다. 1592~1617년 당시의 건물 배치와 같다는 근거는 없습니다. 피란한 '산골'은 원문에 지명이 없어 표시하지 않습니다."},
+    "quote": {"article_id": "wnb_12511001_021", "text": "自亂初負持影幀, 避賊山谷, 艱關得全"}},
+  "SVS-003": {"year": 1594, "reign": "선조 27년", "era": "imjin",
+    "place": {"place_id": "JJP-08", "kind": "recorded", "label": "전주부성(성곽)", "note": "성곽 전체를 표시합니다. 포루의 위치와 구조는 원문에 없어 표시하지 않으며, 고지도의 성곽은 후대(1734년 축조 이후) 모습일 수 있습니다."},
+    "quote": {"article_id": "wna_12709006_002", "text": "民貧到骨, 財力殫竭"}},
+  "SVS-008": {"year": 1614, "reign": "광해군 6년", "era": "gwanghae",
+    "place": {"place_id": "JJP-04", "kind": "inferred", "label": "경기전(전주 진전)", "note": "기록의 '진전(眞殿)'을 경기전으로 본 것은 추론입니다. 시험 장소는 기록에 없어 표시하지 않습니다."},
+    "quote": {"article_id": "woa_10609015_001", "text": "臣獨在藥房, 屛斥雜人, 自書自封"}},
+  "SVS-006": {"year": 1617, "reign": "광해군 9년", "era": "gwanghae",
+    "place": {"place_id": "JJP-08", "kind": "recorded", "label": "전주부성", "note": "영정이 출발한 건물은 기록에 없습니다. 건의된 임시 봉안처 '전주 객사'가 지도의 객사와 같은 곳인지도 확인되지 않았습니다."},
+    "quote": {"article_id": "woa_10904014_001", "text": "列邑農民逐日奔走, 塡渠治道, 不得灌漑民失其業, 怨聲嗷嗷"}},
+  "SVS-002": {"year": 1660, "reign": "현종 1년", "era": "late",
+    "place": {"place_id": null, "kind": "unmapped", "label": "전주", "note": "설매가 돌아가 죽은 곳으로만 나오며, 전주 안의 구체적 장소는 기록되지 않아 지도에 표시하지 않습니다."},
+    "quote": {"article_id": "wra_10103017_001", "text": "此獄實由於昌徵家人贊成, 人多冤之"}},
+  "SVS-004": {"year": 1729, "reign": "영조 5년", "era": "late",
+    "place": {"place_id": "JJP-12", "kind": "recorded", "label": "건지산", "note": "고지도(후대)에서 식별한 위치입니다. 1729년 경작 금지 구역의 경계는 기록되지 않았습니다."},
+    "quote": {"article_id": "wua_10504002_003", "text": "乾止山, 自古謂之慶基殿主脈"}}
+ }
+}
