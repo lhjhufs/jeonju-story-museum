@@ -48,10 +48,17 @@ export default function StoryMap({ dzi, places, cues, cue, images }: Props) {
 
   useEffect(() => {
     const v = OpenSeadragon({ element: host.current!, tileSources: dzi, showNavigationControl: false, animationTime: 2.2,
-      springStiffness: 5.5, visibilityRatio: 0.5, minZoomLevel: 0.5, maxZoomPixelRatio: 2.4, gestureSettingsMouse: { clickToZoom: false } })
+      springStiffness: 5.5, visibilityRatio: 1, constrainDuringPan: true, maxZoomPixelRatio: 2.4, gestureSettingsMouse: { clickToZoom: false } })
     viewer.current = v
+    // 최대로 줄여도 지도가 화면을 꽉 채우게: 최소 확대 = 화면을 덮는 확대(여백 없음)
+    const setMinZoom = () => {
+      const it = v.world.getItemAt(0); if (!it) return
+      const cs = it.getContentSize(); const ct = v.viewport.getContainerSize()
+      ;(v.viewport as unknown as { minZoomLevel: number }).minZoomLevel = Math.max(1, (ct.y / ct.x) / (cs.y / cs.x)) * 1.04  // 스캔 가장자리 여백도 살짝 가린다
+      v.viewport.applyConstraints(true)
+    }
     v.addHandler('open', () => {
-      ready.current = true
+      ready.current = true; setMinZoom()
       for (const p of places) {  // 지도에 표기된 실제 장소(작게)
         if (p.image_x == null || p.image_y == null) continue
         const el = document.createElement('div'); el.className = 'map-pin'
@@ -60,7 +67,7 @@ export default function StoryMap({ dzi, places, cues, cue, images }: Props) {
       }
       fly(true); place()
     })
-    v.addHandler('animation', place); v.addHandler('update-viewport', place); v.addHandler('resize', () => { fly(true); place() })
+    v.addHandler('animation', place); v.addHandler('update-viewport', place); v.addHandler('resize', () => { setMinZoom(); fly(true); place() })
     return () => { v.destroy(); viewer.current = null; ready.current = false }
   }, [dzi]) // eslint-disable-line
 
