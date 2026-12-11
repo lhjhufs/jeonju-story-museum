@@ -342,3 +342,27 @@ input.search{border:1px solid var(--line-strong);border-radius:var(--r);padding:
   .map-ctrl{display:none}
   .big-yr{font-size:34px}.ct{font-size:20px}
 }
+
+/* 타임라인 강화 */
+.bands.big{height:26px;gap:3px}
+.bands.big>*{border:0;background:#EFE8DF;color:var(--ink-soft);font:inherit;font-size:12px;font-weight:600;line-height:26px;padding:0 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border-radius:6px;cursor:pointer;min-width:0;text-align:left}
+.bands.big>*:hover{background:#E6DCD0}
+.bands.big>.on{background:var(--seal);color:#fff}
+.pbar.tl{height:78px}
+.tl-dots{display:flex;gap:3px}
+.tl-era{display:flex;justify-content:space-around;min-width:0}
+.tl-dot{border:0;background:transparent;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit}
+.tl-dot i{width:11px;height:11px;border-radius:50%;border:2px solid var(--seal);background:#fff;display:block}
+.tl-dot.has-work i{background:var(--seal-tint)}
+.tl-dot span{font-size:10.5px;color:var(--ink-soft);font-family:var(--serif)}
+.tl-dot.on i{width:15px;height:15px;background:var(--seal)}
+.tl-dot.on span{color:var(--seal-deep);font-weight:700}
+.pb-btns button:disabled{opacity:.35;cursor:not-allowed}
+.atlas:not(.play) .rcard{bottom:108px;max-height:calc(100% - 140px)}
+.atlas:not(.play) .map-ctrl{bottom:108px}
+.atlas:not(.play) .map-credit2{bottom:108px}
+@media (max-width:720px){
+  .pbar.tl{display:none}
+  .atlas:not(.play) .rcard{bottom:8px;max-height:46%}
+  .bands.big{display:none}
+}

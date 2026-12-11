@@ -73,7 +73,7 @@ function Browse({ base, sources, placeById, playable, tab, setTab, sp, setSp, mo
   const cues: Cues | null = useMemo(() => plc ? { points: { sel: { x: +plc.image_x, y: +plc.image_y, label: src ? src.atlas.place.label : plc.name_ko, kind: src?.atlas.place.kind ?? 'recorded', note: src?.atlas.place.note } }, cues: {} } : null, [plc, src])
   const cue: Cue = useMemo(() => plc ? { cam: { x: +plc.image_x, y: +plc.image_y, z: 3.6 }, pin: 'sel' } : OVERVIEW, [plc])
   const cardOpen = true
-  const insets: Insets = mobile ? { left: 0, right: 0, top: 56, bottom: Math.round(window.innerHeight * 0.48) } : { left: panelOpen ? 372 : 16, right: cardOpen ? 500 : 72, top: 16, bottom: 16 }
+  const insets: Insets = mobile ? { left: 0, right: 0, top: 56, bottom: Math.round(window.innerHeight * 0.48) } : { left: panelOpen ? 372 : 16, right: cardOpen ? 500 : 72, top: 16, bottom: 100 }
   const eras = useMemo(() => { const m: Record<string, Any[]> = {}; for (const s of sources) (m[s.atlas.era_label] ??= []).push(s); return Object.entries(m) }, [sources])
 
   return (
@@ -117,8 +117,32 @@ function Browse({ base, sources, placeById, playable, tab, setTab, sp, setSp, mo
           : selP && groups[selP] ? <PlaceCard p={placeById[selP]} list={groups[selP]} playable={playable} onPick={(sid: string) => select({ s: sid })} onClose={() => select({})} />
           : <Welcome n={sources.length} works={sources.filter(playable).length} />}
       </section>
+
+      <StoryTimeline sources={sources} eras={eras} selS={selS} mobile={mobile} left={insets.left} playable={playable}
+        onPick={(sid: string) => select({ s: sid })} onPlay={(w: string) => nav(`/play/${w}`)} />
     </div>
   )
+}
+
+/** 첫 화면 아래 '이야기 연표': 시대별 색 띠 위에 이야기를 점으로 찍는다 */
+function StoryTimeline({ sources, eras, selS, mobile, left, playable, onPick, onPlay }: Any) {
+  const i = sources.findIndex((s: Any) => s.source_id === selS); const cur = i >= 0 ? sources[i] : null
+  const step = (d: number) => { const n = i < 0 ? (d > 0 ? 0 : sources.length - 1) : Math.max(0, Math.min(sources.length - 1, i + d)); onPick(sources[n].source_id) }
+  const w = cur ? playable(cur) : null
+  return <div className="pbar tl" style={mobile ? undefined : { left, right: 16 }}>
+    <div className="pb-yr"><b>{cur ? cur.atlas.reign : '이야기 연표'}</b><small>{cur ? cur.atlas.span ?? cur.atlas.year : `${sources[0]?.atlas.year ?? ''}–${sources[sources.length - 1]?.atlas.year ?? ''}`}</small></div>
+    <div className="pb-track">
+      <div className="bands big">{eras.map(([era, list]: [string, Any[]]) => <span key={era} style={{ flex: list.length }} className={cur?.atlas.era_label === era ? 'on' : ''}>{era}</span>)}</div>
+      <div className="tl-dots">{eras.map(([era, list]: [string, Any[]]) => <div key={era} style={{ flex: list.length }} className="tl-era">
+        {list.map((s: Any) => <button key={s.source_id} className={`tl-dot ${s.source_id === selS ? 'on' : ''} ${playable(s) ? 'has-work' : ''}`} onClick={() => onPick(s.source_id)} title={`${s.atlas.year} ${s.title.split(' — ')[0]}`} aria-label={`${s.atlas.year}년 ${s.title.split(' — ')[0]}`}>
+          <i /><span>{s.atlas.year}</span></button>)}</div>)}</div>
+    </div>
+    <div className="pb-btns">
+      <button onClick={() => step(-1)} aria-label="이전 이야기" title="이전 이야기"><IPrev /></button>
+      <button className="pp" disabled={!w} onClick={() => w && onPlay(w.work_id)} aria-label={w ? `「${w.title}」 보기` : '극장 작품 없음'} title={w ? `「${w.title}」 보기` : '이 이야기는 작품 제작 예정입니다'}><IPlay size={24} /></button>
+      <button onClick={() => step(1)} aria-label="다음 이야기" title="다음 이야기"><INext /></button>
+    </div>
+  </div>
 }
 
 function Brand({ floating = false }: { floating?: boolean }) {
@@ -322,7 +346,7 @@ function Play({ id, base, mobile, panelOpen, setPanelOpen, cardRef, onExit }: An
       <div className="pbar" style={mobile ? undefined : { left: insets.left, right: 16 }}>
         <div className="pb-yr"><b>{atlas?.reign ?? ''}</b><small>{atlas?.year ?? ''}</small></div>
         <div className="pb-track" aria-label="장면 진행">
-          <div className="bands">{bands.map(({ s, n }) => <span key={s.scene_id} style={{ flex: n }} className={s.scene_id === seg?.scene_id ? 'on' : ''} title={s.title}>{s.title}</span>)}</div>
+          <div className="bands big">{bands.map(({ s, n }, k) => <button key={s.scene_id} style={{ flex: n }} className={s.scene_id === seg?.scene_id ? 'on' : ''} title={s.title} onClick={() => go(flat.findIndex(x => x.scene_id === s.scene_id))}>{k === 0 ? '序' : `${k}. ${s.title}`}</button>)}</div>
           <div className="dots">{flat.map((x, i) => <button key={x.seg_id} className={i === idx ? 'on' : i < idx ? 'done' : ''} onClick={() => go(i)} aria-label={`${i + 1}번째 문장`} />)}</div>
         </div>
         <div className="pb-btns">
